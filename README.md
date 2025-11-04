@@ -13,6 +13,20 @@
 
 ---
 
+## Preview
+
+<div align="center">
+
+### Translation Demo
+
+<img src="./docs/images/preview.gif" width="800" alt="Translation Preview"/>
+
+*Watch InkWell translate a technical document while preserving its exact layout*
+
+</div>
+
+---
+
 ## Project Summary
 
 InkWell is a PDF translation system built for academic and technical documents. The system translates content while maintaining the original layout structure, including mathematical notation, tables, diagrams, and cross-references. It supports multiple translation services and provides both command-line and web interfaces.
@@ -86,17 +100,6 @@ The system processes PDF documents through the following pipeline:
 - **Font Handling**: Go Noto Universal
 
 ---
-| **Metadata Preservation** | Links, bookmarks, page numbers, regenerated outlines |
-| **Export Options** | Final PDF with job status and downloadable artifacts |
-| **Admin Tools** | Upload/update glossaries and style guides |
-
-### Non-Functional Requirements
-
-| Category | Implementation |
-|----------|----------------|
-| **Accuracy** | Glossary enforcement, TM reuse, optional reviewer checks |
-| **Performance** | Batched MT, page-level parallelism, segment caching |
-| **Scalability** | Stateless API + queue workers, horizontal scaling |
 
 ## Installation and Setup
 
@@ -312,229 +315,34 @@ python -c "import pdf2zh; print(pdf2zh.__version__)"
 pdf2zh --help
 ```
 
+---
 
-## Project Information
+## Additional Command Options
 
-### License
+For comprehensive command-line options, refer to the table below:
 
-GNU General Public License v3.0 - see [LICENSE](LICENSE) file.
-
-### Built With
-
-- **PyMuPDF** - PDF document handling
-- **DocLayout-YOLO** - Layout detection model
-- **Gradio** - Web interface framework
-- **HarfBuzz** - Text shaping engine
-- **Pdfminer.six** - PDF parsing
-
-### Repository
-
-This project is based on [PDFMathTranslate](https://github.com/Byaidu/PDFMathTranslate) by Byaidu.
+| Option | Function | Example |
+|--------|----------|---------|
+| `files` | Local files | `pdf2zh ~/local.pdf` |
+| `links` | Online files | `pdf2zh http://arxiv.org/paper.pdf` |
+| `-i` | Start GUI | `pdf2zh -i` |
+| `-p` | Partial translation | `pdf2zh example.pdf -p 1` |
+| `-li` | Source language | `pdf2zh example.pdf -li en` |
+| `-lo` | Target language | `pdf2zh example.pdf -lo zh` |
+| `-s` | Translation service | `pdf2zh example.pdf -s deepl` |
+| `-t` | Multi-threads | `pdf2zh example.pdf -t 4` |
+| `-o` | Output directory | `pdf2zh example.pdf -o output` |
+| `-f`, `-c` | Exceptions | `pdf2zh example.pdf -f "(MS.*)"` |
+| `--compatible` | Compatibility mode | `pdf2zh example.pdf --compatible` |
+| `--skip-subset-fonts` | Skip font subset | `pdf2zh example.pdf --skip-subset-fonts` |
+| `--ignore-cache` | Ignore translate cache | `pdf2zh example.pdf --ignore-cache` |
+| `--share` | Public link | `pdf2zh -i --share` |
+| `--prompt` | Custom prompt | `pdf2zh --prompt prompt.txt` |
+| `--onnx` | Custom ONNX model | `pdf2zh --onnx model/path` |
+| `--serverport` | Custom WebUI port | `pdf2zh --serverport 7860` |
+| `--dir` | Batch translate | `pdf2zh --dir /path/to/translate/` |
+| `--config` | Configuration file | `pdf2zh --config config.json` |
+| `--babeldoc` | Use BabelDOC backend | `pdf2zh --babeldoc -s openai example.pdf` |
 
 </div>
 
----
-
-## 🔧 System Requirements
-
-### Minimum
-- **OS**: macOS, Linux, Windows
-- **Python**: 3.10 - 3.12
-- **RAM**: 4GB
-- **Disk**: 2GB (for models and fonts)
-
-### Recommended
-- **RAM**: 8GB+
-- **CPU**: 4+ cores
-- **GPU**: Optional (for faster processing)
-
----
-
-## 📝 License
-
-This project is licensed under the AGPL-3.0 License - see the [LICENSE](LICENSE) file for details.
-
----
-
-## 🙏 Acknowledgments
-
-Built upon the foundation of [PDFMathTranslate](https://github.com/Byaidu/PDFMathTranslate) and powered by:
-
-- **[BabelDOC](https://github.com/funstory-ai/BabelDOC)** - Advanced document processing
-- **[PyMuPDF](https://github.com/pymupdf/PyMuPDF)** - PDF manipulation
-- **[DocLayout-YOLO](https://github.com/opendatalab/DocLayout-YOLO)** - Layout detection
-- **[HarfBuzz](https://harfbuzz.github.io/)** - Text shaping engine
-- **[Noto Fonts](https://fonts.google.com/noto)** - Universal font coverage
-
----
-
-
-## Project Information
-
-### License
-
-GNU General Public License v3.0 - see [LICENSE](LICENSE) file.
-
-### Built With
-
-- **PyMuPDF** - PDF document handling
-- **DocLayout-YOLO** - Layout detection model
-- **Gradio** - Web interface framework
-- **HarfBuzz** - Text shaping engine
-- **Pdfminer.six** - PDF parsing
-
-### Repository
-
-This project is based on [PDFMathTranslate](https://github.com/Byaidu/PDFMathTranslate) by Byaidu.
-
-</div>
-
-
-- [May 9, 2025] pdf2zh 2.0 Preview Version [#586](https://github.com/Byaidu/PDFMathTranslate/issues/586): The Windows ZIP file and Docker image are now available.
-
-  > [!NOTE]
-  >
-  > 2.0 Moved to a new repository under the organization: [PDFMathTranslate/PDFMathTranslate-next](https://github.com/PDFMathTranslate/PDFMathTranslate-next)
-  > 
-  > Version 2.0 official release has been published.
-
-
-
-
-<h2 id="usage">4. Technical Details</h2>
-
-### 4.1 Advanced options
-
-Execute the translation command in the command line to generate the translated document `example-mono.pdf` and the bilingual document `example-dual.pdf` in the current working directory. Use Google as the default translation service. More support translation services can find [HERE](https://github.com/Byaidu/PDFMathTranslate/blob/main/docs/ADVANCED.md#services).
-
-<img src="./docs/images/cmd.explained.png" width="580px"  alt="cmd"/>
-
-In the following table, we list all advanced options for reference:
-
-| Option                | Function                                                                                                      | Example                                        |
-| --------------------- | ------------------------------------------------------------------------------------------------------------- | ---------------------------------------------- |
-| files                 | Local files                                                                                                   | `pdf2zh ~/local.pdf`                           |
-| links                 | Online files                                                                                                  | `pdf2zh http://arxiv.org/paper.pdf`            |
-| `-i`                  | [Enter GUI](#gui)                                                                                             | `pdf2zh -i`                                    |
-| `-p`                  | [Partial document translation](https://github.com/Byaidu/PDFMathTranslate/blob/main/docs/ADVANCED.md#partial) | `pdf2zh example.pdf -p 1`                      |
-| `-li`                 | [Source language](https://github.com/Byaidu/PDFMathTranslate/blob/main/docs/ADVANCED.md#languages)            | `pdf2zh example.pdf -li en`                    |
-| `-lo`                 | [Target language](https://github.com/Byaidu/PDFMathTranslate/blob/main/docs/ADVANCED.md#languages)            | `pdf2zh example.pdf -lo zh`                    |
-| `-s`                  | [Translation service](https://github.com/Byaidu/PDFMathTranslate/blob/main/docs/ADVANCED.md#services)         | `pdf2zh example.pdf -s deepl`                  |
-| `-t`                  | [Multi-threads](https://github.com/Byaidu/PDFMathTranslate/blob/main/docs/ADVANCED.md#threads)                | `pdf2zh example.pdf -t 1`                      |
-| `-o`                  | Output dir                                                                                                    | `pdf2zh example.pdf -o output`                 |
-| `-f`, `-c`            | [Exceptions](https://github.com/Byaidu/PDFMathTranslate/blob/main/docs/ADVANCED.md#exceptions)                | `pdf2zh example.pdf -f "(MS.*)"`               |
-| `-cp`                 | Compatibility Mode                                                                                            | `pdf2zh example.pdf --compatible`              |
-| `--skip-subset-fonts` | [Skip font subset](https://github.com/Byaidu/PDFMathTranslate/blob/main/docs/ADVANCED.md#font-subset)         | `pdf2zh example.pdf --skip-subset-fonts`       |
-| `--ignore-cache`      | [Ignore translate cache](https://github.com/Byaidu/PDFMathTranslate/blob/main/docs/ADVANCED.md#cache)         | `pdf2zh example.pdf --ignore-cache`            |
-| `--share`             | Public link                                                                                                   | `pdf2zh -i --share`                            |
-| `--authorized`        | [Authorization](https://github.com/Byaidu/PDFMathTranslate/blob/main/docs/ADVANCED.md#auth)                   | `pdf2zh -i --authorized users.txt [auth.html]` |
-| `--prompt`            | [Custom Prompt](https://github.com/Byaidu/PDFMathTranslate/blob/main/docs/ADVANCED.md#prompt)                 | `pdf2zh --prompt [prompt.txt]`                 |
-| `--onnx`              | [Use Custom DocLayout-YOLO ONNX model]                                                                        | `pdf2zh --onnx [onnx/model/path]`              |
-| `--serverport`        | [Use Custom WebUI port]                                                                                       | `pdf2zh --serverport 7860`                     |
-| `--dir`               | [batch translate]                                                                                             | `pdf2zh --dir /path/to/translate/`             |
-| `--config`            | [configuration file](https://github.com/Byaidu/PDFMathTranslate/blob/main/docs/ADVANCED.md#cofig)             | `pdf2zh --config /path/to/config/config.json`  |
-| `--serverport`        | [custom gradio server port]                                                                                   | `pdf2zh --serverport 7860`                     |
-| `--babeldoc`          | Use Experimental backend [BabelDOC](https://funstory-ai.github.io/BabelDOC/) to translate                     | `pdf2zh --babeldoc` -s openai example.pdf      |
-| `--mcp`               | Enable MCP STDIO mode                                                                                         | `pdf2zh --mcp`                                 |
-| `--sse`               | Enable MCP SSE mode                                                                                           | `pdf2zh --mcp --sse`                           |
-
-For detailed explanations, please refer to our document about [Advanced Usage](./docs/ADVANCED.md) for a full list of each option.
-
-<h3 id="downstream">4.2 Downstream Development</h3>
-For downstream applications, please refer to our document about [API Details](./docs/APIS.md) for further information about:
-
-- [Python API](./docs/APIS.md#api-python), how to use the program in other Python programs
-- [HTTP API](./docs/APIS.md#api-http), how to communicate with a server with the program installed
-
-<h3 id="downstream">4.3 Differences between two major forks</h3>
-
-- [Byaidu/PDFMathTranslate](https://github.com/Byaidu/PDFMathTranslate): The present and the original project for stable release.
-
-- [PDFMathTranslate/PDFMathTranslate-next](https://github.com/PDFMathTranslate/PDFMathTranslate-next): A fork with web-ui and additional features. This fork handles a large number of marginal cases, improves PDF compatibility, and optimizes cross-column and cross-page semantic consistency, dynamic scaling, and dynamic scaling consistency, among many other translation quality improvements. However, this fork is intended solely for development and does not address compatibility issues and is not designed for community-contributions.
-
-<h2 id="information">5. Project Information</h2>
-<h3 id="citation">5.1 Citation</h3>
-
-This work has been accepted by the *Proceedings of the 2025 Conference on Empirical Methods in Natural Language Processing: System Demonstrations* (EMNLP 2025). 
-
-- Pre-print version: [PDFMathTranslate: Scientific Document Translation Preserving Layouts](https://arxiv.org/abs/2507.03009)
-
-  ```
-  @online{ouyang2025pdfmathtranslate,
-    title = {{{PDFMathTranslate}}: {{Scientific Document Translation Preserving Layouts}}},
-    shorttitle = {{{PDFMathTranslate}}},
-    author = {Ouyang, Rongxin and Chu, Chang and Xin, Zhikuang and Ma, Xiangyao},
-    date = {2025-07-08},
-    eprint = {2507.03009},
-    eprinttype = {arXiv},
-    eprintclass = {cs},
-    doi = {10.48550/arXiv.2507.03009},
-    url = {http://arxiv.org/abs/2507.03009},
-    urldate = {2025-08-27},
-    pubstate = {prepublished}
-  }
-  ```
-
-- The citation for the EMNLP proceedings will be provided upon release.
-<!-- ```
-@inproceedings{zheng-etal-2024-openresearcher,
-    title = "{O}pen{R}esearcher: Unleashing {AI} for Accelerated Scientific Research",
-    author = "Ouyang, Rongxin  and
-      Chu, Chang and
-      Xin, Zhikuang and
-      Ma, Xiangyao",
-    editor = "TBD",
-    booktitle = "Proceedings of the 2025 Conference on Empirical Methods in Natural Language Processing: System Demonstrations",
-    month = nov,
-    year = "2025",
-    address = "Miami, Florida, USA",
-    publisher = "Association for Computational Linguistics",
-    url = "https://aclanthology.org/TBD/",
-    doi = "TBD",
-    pages = "TBD",
-    abstract = "Language barriers in scientific documents hinder the diffusion and development of science and technologies. However, prior efforts in translating such documents largely overlooked the information in layouts. To bridge the gap, we introduce PDFMathTranslate, the world’s first open-source software for translating scientific documents while preserving layouts. Leveraging the most recent advances in large language models and precise layout detection, we contribute to the community with key improvements in precision, flexibility, and efficiency. The work is open-sourced at https://github.com/byaidu/pdfmathtranslate with more than 222k downloads."
-}
-``` -->
-
-<h3 id="acknowledgement">5.2 Acknowledgement</h3>
-
-- [Immersive Translation](https://immersivetranslate.com) sponsors monthly Pro membership redemption codes for active contributors to this project, see details at: [CONTRIBUTOR_REWARD.md](https://github.com/funstory-ai/BabelDOC/blob/main/docs/CONTRIBUTOR_REWARD.md)
-
-- New backend: [BabelDOC](https://github.com/funstory-ai/BabelDOC)
-
-- Document merging: [PyMuPDF](https://github.com/pymupdf/PyMuPDF)
-
-- Document parsing: [Pdfminer.six](https://github.com/pdfminer/pdfminer.six)
-
-- Document extraction: [MinerU](https://github.com/opendatalab/MinerU)
-
-- Document Preview: [Gradio PDF](https://github.com/freddyaboulton/gradio-pdf)
-
-- Multi-threaded translation: [MathTranslate](https://github.com/SUSYUSTC/MathTranslate)
-
-- Layout parsing: [DocLayout-YOLO](https://github.com/opendatalab/DocLayout-YOLO)
-
-- Document standard: [PDF Explained](https://zxyle.github.io/PDF-Explained/), [PDF Cheat Sheets](https://pdfa.org/resource/pdf-cheat-sheets/)
-
-- Multilingual Font: [Go Noto Universal](https://github.com/satbyy/go-noto-universal)
-
-<h3 id="contrib">5.3 Contributors</h3>
-
-<a href="https://github.com/Byaidu/PDFMathTranslate/graphs/contributors">
-  <img src="https://opencollective.com/PDFMathTranslate/contributors.svg?width=890&button=false" />
-</a>
-
-![Alt](https://repobeats.axiom.co/api/embed/dfa7583da5332a11468d686fbd29b92320a6a869.svg "Repobeats analytics image")
-
-For details on how to contribute, please consult the [Contribution Guide](https://github.com/Byaidu/PDFMathTranslate/wiki/Contribution-Guide---%E8%B4%A1%E7%8C%AE%E6%8C%87%E5%8D%97).
-
-
-<h3 id="star_hist">5.4 Star History</h3>
-
-<a href="https://star-history.com/#Byaidu/PDFMathTranslate&Date">
- <picture>
-   <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=Byaidu/PDFMathTranslate&type=Date&theme=dark" />
-   <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=Byaidu/PDFMathTranslate&type=Date" />
-   <img alt="Star History Chart" src="https://api.star-history.com/svg?repos=Byaidu/PDFMathTranslate&type=Date"/>
- </picture>
-</a>
