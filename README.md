@@ -1,66 +1,394 @@
 <div align="center">
-	<a href="https://go.warp.dev/PDFMathTranslate" target="_blank">
-		<sup>Special thanks to:</sup>
-		<br>
-		<img alt="Warp sponsorship" width="400" src="https://github.com/warpdotdev/brand-assets/blob/main/Github/Sponsor/Warp-Github-LG-02.png">
-		<br>
-		<h>Warp, built for coding with multiple AI agents</b>
-		<br>
-		<sup>Available for macOS, Linux and Windows</sup>
-	</a>
-</div>
 
-<br>
+# InkWell
 
-<div align="center">
+**PDF Translation System with Layout Preservation**
 
-English | [简体中文](docs/README_zh-CN.md) | [繁體中文](docs/README_zh-TW.md) | [日本語](docs/README_ja-JP.md) | [한국어](docs/README_ko-KR.md)
+[![Python Version](https://img.shields.io/badge/python-3.10--3.12-blue)](https://www.python.org/downloads/)
+[![License](https://img.shields.io/badge/license-GPL--3.0-green)](LICENSE)
 
-<img src="./docs/images/banner.png" width="320px"  alt="PDF2ZH"/>
-
-<h2 id="title">PDFMathTranslate</h2>
-
-<p>
-  <!-- PyPI -->
-  <a href="https://pypi.org/project/pdf2zh/">
-    <img src="https://img.shields.io/pypi/v/pdf2zh"></a>
-  <a href="https://pepy.tech/projects/pdf2zh">
-    <img src="https://static.pepy.tech/badge/pdf2zh"></a>
-  <a href="https://hub.docker.com/r/byaidu/pdf2zh">
-    <img src="https://img.shields.io/docker/pulls/byaidu/pdf2zh"></a>
-  <a href="https://hellogithub.com/repository/8ec2cfd3ef744762bf531232fa32bc47" target="_blank"><img src="https://api.hellogithub.com/v1/widgets/recommend.svg?rid=8ec2cfd3ef744762bf531232fa32bc47&claim_uid=JQ0yfeBNjaTuqDU&theme=small" alt="Featured｜HelloGitHub" /></a>
-  <a href="https://gitcode.com/Byaidu/PDFMathTranslate/overview">
-    <img src="https://gitcode.com/Byaidu/PDFMathTranslate/star/badge.svg"></a>
-  <a href="https://huggingface.co/spaces/reycn/PDFMathTranslate-Docker">
-    <img src="https://img.shields.io/badge/%F0%9F%A4%97-Online%20Demo-FF9E0D"></a>
-  <a href="https://www.modelscope.cn/studios/AI-ModelScope/PDFMathTranslate">
-    <img src="https://img.shields.io/badge/ModelScope-Demo-blue"></a>
-  <a href="https://github.com/Byaidu/PDFMathTranslate/pulls">
-    <img src="https://img.shields.io/badge/contributions-welcome-green"></a>
-  <a href="https://t.me/+Z9_SgnxmsmA5NzBl">
-    <img src="https://img.shields.io/badge/Telegram-2CA5E0?style=flat-squeare&logo=telegram&logoColor=white"></a>
-  <!-- License -->
-  <a href="./LICENSE">
-    <img src="https://img.shields.io/github/license/Byaidu/PDFMathTranslate"></a>
-</p>
-
-<a href="https://trendshift.io/repositories/12424" target="_blank"><img src="https://trendshift.io/api/badge/repositories/12424" alt="Byaidu%2FPDFMathTranslate | Trendshift" style="width: 250px; height: 55px;" width="250" height="55"/></a>
+*A document translation tool that preserves layouts, mathematical equations, and formatting*
 
 </div>
 
-<h2 id="updates">1. What does this do?</h2>
+---
 
-Scientific PDF document translation preserving layouts.
+## Project Summary
 
-- 📊 Preserve formulas, charts, table of contents, and annotations.
-- 🌐 Support [multiple languages](#usage), and diverse [translation services](#usage).
-- 🤖 Provides [commandline tool](#usage), [interactive user interface](#install), and [Docker](#install)
+InkWell is a PDF translation system built for academic and technical documents. The system translates content while maintaining the original layout structure, including mathematical notation, tables, diagrams, and cross-references. It supports multiple translation services and provides both command-line and web interfaces.
 
-<div align="center">
-<img src="./docs/images/preview.gif" width="80%"/>
+### Core Capabilities
+
+- Layout-preserving PDF translation
+- Mathematical equation and notation handling
+- Multi-service translation backend (Google, DeepL, OpenAI, Azure, etc.)
+- Table and diagram preservation
+- Batch processing support
+- Dual output: monolingual and bilingual PDFs
+
+---
+
+## How It Works
+
+The system processes PDF documents through the following pipeline:
+
+1. **Document Analysis** - Extracts text, detects layout regions using DocLayout-YOLO model
+2. **Content Classification** - Identifies text blocks, equations, tables, and figures
+3. **Translation** - Processes text through selected translation service while preserving special content
+4. **Layout Reconstruction** - Rebuilds PDF with translated text maintaining original positioning
+5. **Output Generation** - Creates both monolingual (translated only) and bilingual (side-by-side) versions
+
+---
+
+## Architecture
+
+### System Components
+
+```
+┌─────────────────────────────────────────────────────────┐
+│                   User Interface Layer                  │
+│  ┌──────────────┐  ┌──────────────┐  ┌──────────────┐  │
+│  │  Web GUI     │  │  CLI Tool    │  │  Python API  │  │
+│  └──────────────┘  └──────────────┘  └──────────────┘  │
+└─────────────────────────────────────────────────────────┘
+                          │
+┌─────────────────────────────────────────────────────────┐
+│                  Processing Layer                        │
+│  ┌──────────────────────────────────────────────────┐   │
+│  │  Document Parser (PyMuPDF, Pdfminer.six)        │   │
+│  └──────────────────────────────────────────────────┘   │
+│  ┌──────────────────────────────────────────────────┐   │
+│  │  Layout Detector (DocLayout-YOLO)               │   │
+│  └──────────────────────────────────────────────────┘   │
+│  ┌──────────────────────────────────────────────────┐   │
+│  │  Translation Engine (Multi-service backend)     │   │
+│  └──────────────────────────────────────────────────┘   │
+│  ┌──────────────────────────────────────────────────┐   │
+│  │  PDF Builder (Font management, layout rebuild)  │   │
+│  └──────────────────────────────────────────────────┘   │
+└─────────────────────────────────────────────────────────┘
+                          │
+┌─────────────────────────────────────────────────────────┐
+│                   Service Layer                          │
+│  ┌──────────┐ ┌──────────┐ ┌──────────┐ ┌──────────┐   │
+│  │  Google  │ │  DeepL   │ │  OpenAI  │ │  Azure   │   │
+│  └──────────┘ └──────────┘ └──────────┘ └──────────┘   │
+└─────────────────────────────────────────────────────────┘
+```
+
+### Key Technologies
+
+- **Document Processing**: PyMuPDF, Pdfminer.six
+- **Layout Detection**: DocLayout-YOLO (ONNX runtime)
+- **Text Shaping**: HarfBuzz
+- **Web Interface**: Gradio
+- **Translation Services**: Google, DeepL, OpenAI, Azure, Gemini, Ollama, and 15+ others
+- **Font Handling**: Go Noto Universal
+
+---
+| **Metadata Preservation** | Links, bookmarks, page numbers, regenerated outlines |
+| **Export Options** | Final PDF with job status and downloadable artifacts |
+| **Admin Tools** | Upload/update glossaries and style guides |
+
+### Non-Functional Requirements
+
+| Category | Implementation |
+|----------|----------------|
+| **Accuracy** | Glossary enforcement, TM reuse, optional reviewer checks |
+| **Performance** | Batched MT, page-level parallelism, segment caching |
+| **Scalability** | Stateless API + queue workers, horizontal scaling |
+
+## Installation and Setup
+
+### Requirements
+
+- Python 3.10, 3.11, or 3.12
+- 4GB RAM minimum
+- Internet connection for AI models and translation services
+
+### Installation Steps
+
+**Option 1: Install via pip**
+
+```bash
+pip install pdf2zh
+```
+
+**Option 2: Install from source**
+
+```bash
+git clone https://github.com/Byaidu/PDFMathTranslate.git
+cd PDFMathTranslate
+pip install -e .
+```
+
+**Option 3: Docker deployment**
+
+```bash
+docker pull byaidu/pdf2zh
+docker run -d -p 7860:7860 byaidu/pdf2zh
+```
+
+---
+
+## Usage Instructions
+
+### Command Line Interface
+
+**Basic usage:**
+```bash
+# Translate a PDF (generates both monolingual and bilingual versions)
+pdf2zh document.pdf
+
+# Specify translation service
+pdf2zh document.pdf -s google
+
+# Translate with language codes
+pdf2zh document.pdf -li en -lo zh
+
+# Translate specific pages only
+pdf2zh document.pdf -p 1-5
+
+# Process multiple PDFs
+pdf2zh --dir /path/to/documents/
+
+# Multi-threaded processing
+pdf2zh document.pdf -t 4
+```
+
+### Web Interface
+
+```bash
+# Start the web interface
+pdf2zh -i
+
+# Custom port
+pdf2zh -i --serverport 8080
+```
+
+Then open `http://localhost:7860` in your browser.
+
+### Python Integration
+
+```python
+from pdf2zh import translate_pdf
+
+# Simple translation
+translate_pdf('input.pdf', 'output.pdf')
+
+# With options
+translate_pdf(
+    'document.pdf',
+    'translated.pdf',
+    service='google',
+    source_lang='en',
+    target_lang='zh'
+)
+```
+
+---
+
+## Translation Services
+
+The system supports multiple translation backends. Select based on quality requirements and availability.
+
+**Free Options:**
+- Google Translate (default)
+- Bing Translator
+
+**API-based Services (require API keys):**
+- DeepL
+- OpenAI (GPT-3.5/GPT-4)
+- Azure Translator
+- Google Gemini
+- Anthropic Claude
+- Ollama (local models)
+
+**Chinese Services:**
+- Tencent, Baidu, Alibaba, Niutrans, Caiyun, Volcengine, Youdao, Zhipu
+
+### Configuration
+
+```bash
+# Set API key via environment variable
+export OPENAI_API_KEY="your-key-here"
+
+# Use specific service
+pdf2zh document.pdf -s openai
+```
+
+---
+
+## Command Reference
+
+### Common Options
+
+```bash
+# Input/Output
+pdf2zh <file.pdf>                    # Process single file
+pdf2zh --dir <folder>                # Process directory
+-o <output_dir>                      # Specify output location
+
+# Language Settings
+-li <code>                           # Source language (auto-detect if omitted)
+-lo <code>                           # Target language (default: zh)
+
+# Translation Service
+-s <service>                         # Choose service (google, deepl, openai, etc.)
+-t <threads>                         # Number of parallel threads
+
+# Page Selection
+-p <pages>                           # Pages to translate (e.g., "1-5,10,15-20")
+
+# Interface
+-i                                   # Start web interface
+--serverport <port>                  # Custom port (default: 7860)
+
+# Advanced
+--ignore-cache                       # Skip translation cache
+--compatible                         # Compatibility mode for older PDFs
+```
+
+### Examples
+
+```bash
+# Translate English PDF to Chinese using DeepL
+pdf2zh paper.pdf -li en -lo zh -s deepl
+
+# Process only first 10 pages
+pdf2zh thesis.pdf -p 1-10
+
+# Batch process all PDFs in a folder
+pdf2zh --dir ./research_papers/
+
+# Start web interface on custom port
+pdf2zh -i --serverport 8080
+```
+
+---
+
+## Testing the Application
+
+### Quick Test
+
+```bash
+# 1. Install the package
+pip install pdf2zh
+
+# 2. Download a sample PDF or use your own
+# Example: Download any research paper PDF
+
+# 3. Run basic translation
+pdf2zh your_document.pdf
+
+# 4. Check output files
+# - your_document-mono.pdf (translated version)
+# - your_document-dual.pdf (side-by-side bilingual)
+```
+
+### Test Web Interface
+
+```bash
+# Start the server
+pdf2zh -i
+
+# Open browser and navigate to
+# http://localhost:7860
+
+# Upload a PDF and select:
+# - Source language (or leave auto-detect)
+# - Target language
+# - Translation service
+# Click translate and download results
+```
+
+### Verify Installation
+
+```bash
+# Check version
+python -c "import pdf2zh; print(pdf2zh.__version__)"
+
+# Run test translation
+pdf2zh --help
+```
+
+
+## Project Information
+
+### License
+
+GNU General Public License v3.0 - see [LICENSE](LICENSE) file.
+
+### Built With
+
+- **PyMuPDF** - PDF document handling
+- **DocLayout-YOLO** - Layout detection model
+- **Gradio** - Web interface framework
+- **HarfBuzz** - Text shaping engine
+- **Pdfminer.six** - PDF parsing
+
+### Repository
+
+This project is based on [PDFMathTranslate](https://github.com/Byaidu/PDFMathTranslate) by Byaidu.
+
 </div>
 
-<h2 id="updates">2. Recent Updates</h2>
+---
+
+## 🔧 System Requirements
+
+### Minimum
+- **OS**: macOS, Linux, Windows
+- **Python**: 3.10 - 3.12
+- **RAM**: 4GB
+- **Disk**: 2GB (for models and fonts)
+
+### Recommended
+- **RAM**: 8GB+
+- **CPU**: 4+ cores
+- **GPU**: Optional (for faster processing)
+
+---
+
+## 📝 License
+
+This project is licensed under the AGPL-3.0 License - see the [LICENSE](LICENSE) file for details.
+
+---
+
+## 🙏 Acknowledgments
+
+Built upon the foundation of [PDFMathTranslate](https://github.com/Byaidu/PDFMathTranslate) and powered by:
+
+- **[BabelDOC](https://github.com/funstory-ai/BabelDOC)** - Advanced document processing
+- **[PyMuPDF](https://github.com/pymupdf/PyMuPDF)** - PDF manipulation
+- **[DocLayout-YOLO](https://github.com/opendatalab/DocLayout-YOLO)** - Layout detection
+- **[HarfBuzz](https://harfbuzz.github.io/)** - Text shaping engine
+- **[Noto Fonts](https://fonts.google.com/noto)** - Universal font coverage
+
+---
+
+
+## Project Information
+
+### License
+
+GNU General Public License v3.0 - see [LICENSE](LICENSE) file.
+
+### Built With
+
+- **PyMuPDF** - PDF document handling
+- **DocLayout-YOLO** - Layout detection model
+- **Gradio** - Web interface framework
+- **HarfBuzz** - Text shaping engine
+- **Pdfminer.six** - PDF parsing
+
+### Repository
+
+This project is based on [PDFMathTranslate](https://github.com/Byaidu/PDFMathTranslate) by Byaidu.
+
+</div>
+
 
 - [May 9, 2025] pdf2zh 2.0 Preview Version [#586](https://github.com/Byaidu/PDFMathTranslate/issues/586): The Windows ZIP file and Docker image are now available.
 
@@ -70,175 +398,7 @@ Scientific PDF document translation preserving layouts.
   > 
   > Version 2.0 official release has been published.
 
-- [Mar. 3, 2025] Experimental support for the new backend [BabelDOC](https://github.com/funstory-ai/BabelDOC) WebUI added as an experimental option (by [@awwaawwa](https://github.com/awwaawwa))
-- [Feb. 22 2025] Better release CI and well-packaged windows-amd64 exe (by [@awwaawwa](https://github.com/awwaawwa))
 
-
-<h2 id="use-section">3. Use 🌟</h2>
-<h3 id="demo">3.1 Online Service 🌟</h3>
-
-You can try our application out using either of the following demos:
-
-- [Public free service](https://pdf2zh.com/) online without installation _(recommended)_.
-- [Immersive Translate - BabelDOC](https://app.immersivetranslate.com/babel-doc/) Free usage quota is available; please refer to the FAQ section on the page for details. _(recommended)_
-- [Demo hosted on HuggingFace](https://huggingface.co/spaces/reycn/PDFMathTranslate-Docker)
-- [Demo hosted on ModelScope](https://www.modelscope.cn/studios/AI-ModelScope/PDFMathTranslate) without installation.
-
-Note that the computing resources of the demo are limited, so please avoid abusing them.
-
-<h3 id="install">3.2 Local Installation</h3>
-
-For different use cases, we provide distinct methods to use our program:
-
-<details open>
-  <summary>3.2.1 Python: Install using uv</summary>
-
-1. Python installed (3.10 <= version <= 3.12)
-
-2. Install our package:
-
-   ```bash
-   pip install uv
-   uv tool install --python 3.12 pdf2zh
-   ```
-
-3. Execute translation, files generated in [current working directory](https://chatgpt.com/share/6745ed36-9acc-800e-8a90-59204bd13444):
-
-   ```bash
-   pdf2zh document.pdf
-   ```
-
-</details>
-<details>
-  <summary>3.2.2 Python: Install using pip</summary>
-
-1. Python installed (3.10 <= version <= 3.12)
-2. Install our package:
-
-   ```bash
-   pip install pdf2zh
-   ```
-
-3. Execute translation, files generated in [current working directory](https://chatgpt.com/share/6745ed36-9acc-800e-8a90-59204bd13444):
-
-   ```bash
-   pdf2zh document.pdf
-   ```
-
-</details>
-<details>
-  <summary>3.3.3 Python: Graphic user interface</summary>
-
-1. Python installed (3.10 <= version <= 3.12)
-
-2. Install our package:
-
-  ```bash
-  pip install pdf2zh
-  ```
-
-3. Start using in browser:
-
-   ```bash
-   pdf2zh -i
-   ```
-
-4. If your browser has not been started automatically, goto
-
-   ```bash
-   http://localhost:7860/
-   ```
-
-   <img src="./docs/images/gui.gif" width="500"/>
-
-See [documentation for GUI](./docs/README_GUI.md) for more details.
-
-</details>
-
-<details>
-  <summary>3.2.4 Application: On Windows</summary>
-
-1. Download pdf2zh-version-win64.zip from [release page](https://github.com/Byaidu/PDFMathTranslate/releases)
-
-2. Unzip and double-click `pdf2zh.exe` to run.
-
-
-  > [!TIP]
-  >
-  > - If you're using Windows and cannot open the file after downloading, please install [vc_redist.x64.exe](https://aka.ms/vs/17/release/vc_redist.x64.exe) and try again.
-  > 
-</details>
-
-
-<details>
-
-<summary>3.2.5 Reference manager: Zotero Plugin</summary>
-
-
-See [Zotero PDF2zh](https://github.com/guaguastandup/zotero-pdf2zh) for more details.
-
-</details>
-
-
-<details>
-  <summary>3.2.6 Docker: Containerized Deployment</summary>
-
-1. Pull and run:
-
-   ```bash
-   docker pull byaidu/pdf2zh
-   docker run -d -p 7860:7860 byaidu/pdf2zh
-   ```
-
-2. Open in browser:
-
-   ```
-   http://localhost:7860/
-   ```
-
-For docker deployment on cloud service:
-
-<div>
-<a href="https://www.heroku.com/deploy?template=https://github.com/Byaidu/PDFMathTranslate">
-  <img src="https://www.herokucdn.com/deploy/button.svg" alt="Deploy" height="26"></a>
-<a href="https://render.com/deploy">
-  <img src="https://render.com/images/deploy-to-render-button.svg" alt="Deploy to Koyeb" height="26"></a>
-<a href="https://zeabur.com/templates/5FQIGX?referralCode=reycn">
-  <img src="https://zeabur.com/button.svg" alt="Deploy on Zeabur" height="26"></a>
-<a href="https://template.sealos.io/deploy?templateName=pdf2zh">
-  <img src="https://sealos.io/Deploy-on-Sealos.svg" alt="Deploy on Sealos" height="26"></a>
-<a href="https://app.koyeb.com/deploy?type=git&builder=buildpack&repository=github.com/Byaidu/PDFMathTranslate&branch=main&name=pdf-math-translate">
-  <img src="https://www.koyeb.com/static/images/deploy/button.svg" alt="Deploy to Koyeb" height="26"></a>
-</div>
-
-> [!TIP]
->
-> - If you cannot access Docker Hub, please try the image on [GitHub Container Registry](https://github.com/Byaidu/PDFMathTranslate/pkgs/container/pdfmathtranslate).
-> ```bash
-> docker pull ghcr.io/byaidu/pdfmathtranslate
-> docker run -d -p 7860:7860 ghcr.io/byaidu/pdfmathtranslate
-> ```
-</details>
-
-<details>
-  <summary>3.2.* Solutions for network issues in installation</summary>
-
-  Users in specific regions may encounter network difficulties when loading the AI model. The current program relies on the AI model (`wybxc/DocLayout-YOLO-DocStructBench-onnx`), and some users are unable to download it due to these network issues.
-
-  To address issues with downloading this model, use the following environment variable as a workaround:
-
-  ```shell
-  set HF_ENDPOINT=https://hf-mirror.com
-  ```
-
-  For PowerShell user:
-
-  ```shell
-  $env:HF_ENDPOINT = https://hf-mirror.com
-  ```
-
-  If the solution does not work to you / you encountered other issues, please refer to [Frequently Asked Questions](https://github.com/Byaidu/PDFMathTranslate/wiki#-faq--%E5%B8%B8%E8%A7%81%E9%97%AE%E9%A2%98).
-</details>
 
 
 <h2 id="usage">4. Technical Details</h2>

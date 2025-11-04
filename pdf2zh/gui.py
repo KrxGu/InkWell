@@ -498,6 +498,30 @@ custom_css = """
     .pdf-canvas canvas {
         width: 100%;
     }
+    
+    /* InkWell Title Styling */
+    .inkwell-title {
+        text-align: center;
+        margin-bottom: 2rem;
+        padding-bottom: 1.5rem;
+        border-bottom: 1px solid #e0e0e0;
+    }
+    
+    .inkwell-title h1 {
+        font-size: 3.5rem !important;
+        font-weight: 700 !important;
+        color: #165DFF !important;
+        margin: 0 !important;
+        letter-spacing: -0.02em;
+        line-height: 1.2 !important;
+    }
+    
+    .inkwell-subtitle {
+        font-size: 1rem !important;
+        color: #666 !important;
+        margin-top: 0.5rem !important;
+        font-weight: 400 !important;
+    }
     """
 
 demo_recaptcha = """
@@ -524,16 +548,19 @@ cancellation_event_map = {}
 
 # The following code creates the GUI
 with gr.Blocks(
-    title="PDFMathTranslate - PDF Translation with preserved formats",
+    title="InkWell - PDF Translation with preserved formats",
     theme=gr.themes.Default(
         primary_hue=custom_blue, spacing_size="md", radius_size="lg"
     ),
     css=custom_css,
     head=demo_recaptcha if flag_demo else "",
 ) as demo:
-    gr.Markdown(
-        "# [PDFMathTranslate @ GitHub](https://github.com/Byaidu/PDFMathTranslate)"
-    )
+    gr.HTML("""
+        <div class="inkwell-title">
+            <h1>InkWell</h1>
+            <p class="inkwell-subtitle">PDF Translation with Preserved Formatting</p>
+        </div>
+    """)
 
     with gr.Row():
         with gr.Column(scale=1):
@@ -674,10 +701,10 @@ with gr.Blocks(
             recaptcha_box = gr.HTML('<div id="recaptcha-box"></div>')
             translate_btn = gr.Button("Translate", variant="primary")
             cancellation_btn = gr.Button("Cancel", variant="secondary")
-            tech_details_tog = gr.Markdown(
-                tech_details_string,
-                elem_classes=["secondary-text"],
-            )
+            # tech_details_tog = gr.Markdown(
+            #     tech_details_string,
+            #     elem_classes=["secondary-text"],
+            # )
             page_range.select(on_select_page, page_range, page_input)
             service.select(
                 on_select_service,
